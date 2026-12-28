@@ -55,7 +55,7 @@ app.use(express.json({ limit: '10mb' }));
 app.use(cors(corsOptions));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-app.get('/api/health', (_req, res) => {
+app.get('/api', (_req, res) => {
   res.status(200).json({ status: 'ok', service: 'DKANetwork API' });
 });
 

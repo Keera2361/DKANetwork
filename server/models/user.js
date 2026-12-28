@@ -31,13 +31,25 @@ const userSchema = new mongoose.Schema(
       trim: true,
     },
     department: { type: String, required: true, trim: true },
-    registerNumber: { type: String, required: true, trim: true },
+    // Keep this as text: 17-digit values exceed JavaScript's safe integer range.
+    registerNumber: {
+      type: String,
+      required: true,
+      trim: true,
+      unique: true,
+      match: [/^\d{17}$/, 'Register number must contain exactly 17 digits.'],
+    },
     batch: { type: String, default: '2026', trim: true },
     bio: { type: String, default: '', maxlength: 300 },
     avatarUrl: { type: String, default: '' },
 
     // Strictly Private Fields (Owner & Admin Verification Only)
-    phoneNumber: { type: String, required: true, trim: true },
+    phoneNumber: {
+      type: String,
+      required: true,
+      trim: true,
+      match: [/^\+91\d{10}$/, 'Phone number must be a +91 number followed by 10 digits.'],
+    },
     idCardUrl: { type: String, required: true },
     verificationStatus: {
       type: String,

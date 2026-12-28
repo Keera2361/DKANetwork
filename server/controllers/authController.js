@@ -24,6 +24,15 @@ exports.signup = async (req, res) => {
       return res.status(400).json({ message: 'All institutional registration fields are required.' });
     }
 
+    const cleanRegisterNumber = String(registerNumber).trim();
+    const cleanPhoneNumber = String(phoneNumber).trim();
+    if (!/^\d{17}$/.test(cleanRegisterNumber)) {
+      return res.status(400).json({ message: 'Register number must contain exactly 17 digits.' });
+    }
+    if (!/^\+91\d{10}$/.test(cleanPhoneNumber)) {
+      return res.status(400).json({ message: 'Phone number must be +91 followed by exactly 10 digits.' });
+    }
+
     if (!req.file) {
       return res.status(400).json({ message: 'A photograph of your physical Student/Faculty ID Card is mandatory.' });
     }
@@ -51,9 +60,9 @@ exports.signup = async (req, res) => {
       role: safeRole,
       collegeName: (collegeName || 'Dr. Kalaignar Government Arts College, Kulithalai').trim(),
       department: department.trim(),
-      registerNumber: registerNumber.trim(),
+      registerNumber: cleanRegisterNumber,
       batch: (batch || '2026').trim(),
-      phoneNumber: phoneNumber.trim(),
+      phoneNumber: cleanPhoneNumber,
       idCardUrl,
       verificationStatus: 'pending',
     });

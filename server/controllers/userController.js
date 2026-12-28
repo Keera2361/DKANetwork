@@ -112,7 +112,13 @@ exports.updateAccountSettings = async (req, res) => {
     if (typeof bio === 'string') user.bio = bio.slice(0, 300);
     if (typeof fullName === 'string' && fullName.trim()) user.fullName = fullName.trim();
     if (typeof batch === 'string' && batch.trim()) user.batch = batch.trim();
-    if (typeof phoneNumber === 'string' && phoneNumber.trim()) user.phoneNumber = phoneNumber.trim();
+    if (typeof phoneNumber === 'string' && phoneNumber.trim()) {
+      const cleanPhoneNumber = phoneNumber.trim();
+      if (!/^\+91\d{10}$/.test(cleanPhoneNumber)) {
+        return res.status(400).json({ message: 'Phone number must be +91 followed by exactly 10 digits.' });
+      }
+      user.phoneNumber = cleanPhoneNumber;
+    }
 
     if (themePreferences && typeof themePreferences === 'object') {
       user.themePreferences = {

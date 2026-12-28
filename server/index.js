@@ -55,8 +55,24 @@ app.use(express.json({ limit: '10mb' }));
 app.use(cors(corsOptions));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
+const apiInfo = {
+  status: 'ok',
+  service: 'DKANetwork API',
+  health: '/api/health',
+};
+
+// Render (and other hosting providers) may probe the root URL. Keep it useful
+// instead of returning Express's default "Cannot GET /" response.
+app.get('/', (_req, res) => {
+  res.status(200).json(apiInfo);
+});
+
+app.get('/api', (_req, res) => {
+  res.status(200).json(apiInfo);
+});
+
 app.get('/api/health', (_req, res) => {
-  res.status(200).json({ status: 'ok', service: 'DKANetwork API' });
+  res.status(200).json(apiInfo);
 });
 
 app.use('/api/auth', authRoutes);

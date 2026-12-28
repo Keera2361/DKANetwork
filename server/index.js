@@ -32,7 +32,7 @@ const allowedOrigins = [
 
 const corsOptions = {
   origin(origin, callback) {
-    // Allow non-browser clients and requests whose origin is in the allowlist.
+    
     if (!origin || allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
@@ -61,8 +61,7 @@ const apiInfo = {
   health: '/api/health',
 };
 
-// Render (and other hosting providers) may probe the root URL. Keep it useful
-// instead of returning Express's default "Cannot GET /" response.
+
 app.get('/', (_req, res) => {
   res.status(200).json(apiInfo);
 });
